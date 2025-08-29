@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenTrack Logistics</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1b1f23;
+      color: #e0f2e9;
+    }
+
+    .branding {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: #263a29;
+    }
+
+    .branding img {
+  height: 120px;       /* Increased from 80px */
+  max-width: 100%;     /* Ensures it scales on smaller screens */
+  object-fit: contain; /* Keeps proportions clean */
+    }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #2f3e34;
+      padding: 10px 0;
+      box-shadow: 0 2px 6px #000;
+    }
+
+    nav a {
+      color: #c8e6c9;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: #3f4f44;
+      border-radius: 4px;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    #hero {
+      background: linear-gradient(to right, #1b1f23, #263a29);
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.1;
+      animation: fadeLeaf 6s ease-in-out forwards;
+    }
+
+    @keyframes fadeLeaf {
+      0% { opacity: 0.1; transform: scale(0.5) translate(-50%, -50%); }
+      100% { opacity: 0; transform: scale(1.5) translate(-50%, -50%); }
+    }
+
+    #hero h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      color: #81c784;
+      animation: fadeInText 3s ease-in-out forwards;
+    }
+
+    @keyframes fadeInText {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    #hero p {
+      font-size: 1.2em;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInText 4s ease-in-out forwards;
+    }
+
+    #upcoming-g40 {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    #upcoming-g40 img {
+      max-width: 200px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px #4caf50;
+    }
+
+    #testimonials, #quote-form, #partners, #mobile-preview {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .testimonial-slider {
+      position: relative;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .testimonial {
+      display: none;
+      font-style: italic;
+      padding: 20px;
+      background: #2f3e34;
+      border-radius: 8px;
+      box-shadow: 0 0 6px #4caf50;
+    }
+
+    .testimonial.active {
+      display: block;
+    }
+
+    #quote-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    #quote-form input,
+    #quote-form textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #2f3e34;
+      color: #e0f2e9;
+    }
+
+    #quote-form button {
+      padding: 12px;
+      background: #4caf50;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #quote-form button:hover {
+      background: #66bb6a;
+    }
+
+    .partner-logos {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .partner-logos img {
+      max-height: 60px;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .partner-logos img:hover {
+      opacity: 1;
+    }
+
+    #mobile-preview img {
+      max-width: 300px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #4caf50;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #263a29;
+      color: #c8e6c9;
+    }
+  </style>
+</head>
+<body>
+  <header class="branding">
+    <img src="img/greentrack-logo.png" alt="GreenTrack Logistics Logo">
+  </header>
+
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section id="hero">
+  <svg width="200" height="200" viewBox="0 0 24 24" fill="#81c784">
+    <path d="M12 2C8 2 4 6 4 10c0 4 4 8 8 8s8-4 8-8c0-4-4-8-8-8zm0 14c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/>
+  </svg>
+  <h1>Tracking your growth, branching into the future</h1>
+
+  <div id="live-reviews"></div>
+
+  <p>
+    At <strong>GreenTrack Logistics</strong>, we don’t just move shipments — we move businesses forward. With real-time tracking, intelligent fleet management, and a commitment to peace of mind, we’re building the future of logistics, one branch at a time.
+  </p>
+</section>
+
+  <section id="company-overview">
+    <h2>Why GreenTrack?</h2>
+    <p>
+      We’re not just another logistics company. We’re the logistics company. Trusted by businesses across South Africa and beyond, GreenTrack delivers precision, speed, and transparency that global giants like <strong>DHL, FedEx, and Aramex</strong> envy. Our systems are built for scale, our service is built for people, and our technology is built for tomorrow.
+    </p>
+    <p>
+      From the moment your shipment leaves the dock to the second it arrives, you’ll know exactly where it is, who’s driving it, and how it’s performing. Our customer service is out of this world — literally. With physical updates, proactive alerts, and human-first feedback, we guarantee you’ll feel like we’re right there with you.
+    </p>
+  </section>
+
+  <section id="our-services">
+    <h2>What We Offer</h2>
+    <ul>
+      <li>Real-time vehicle tracking & telematics</li>
+      <li>Incident detection (Gravel Road, Harsh Braking, Cornering, Unit Error)</li>
+      <li>Custom reporting (Excel, Power BI, Python)</li>
+      <li>Driver coaching & risk mitigation</li>
+      <li>24/7 support with on-demand alerts</li>
+    </ul>
+  </section>
+
+  <section id="upcoming-g40">
+    <img src="img/hikvision-g40.jpg" alt="Upcoming Hikvision G40 Unit" />
+    <div>
+      <h2>G40 Unit Arriving 2026</h2>
+      <p>
+        Launching Q1 2026: advanced AI-driven analytics, predictive safety alerts, and integrated dashcam vision.
+        And with it, we’re launching our mobile platform — a sleek, secure app that lets you track shipments, chat with support, and get instant feedback faster than you can say “Where’s my truck?”
+      </p>
+	  
+	  <section id="g2pro-unit">
+  <img src="https://www.communica.co.za/cdn/shop/files/hkv-ae-dc8322-g2pro-103710_600x.jpg?v=1713578512" alt="G2 Pro Hikvision Dashcam Unit" />
+  <div>
+    <h2>G2 Pro Hikvision: Trusted Eyes on the Road</h2>
+    <p>
+      The <strong>G2 Pro</strong> is the backbone of our current fleet’s safety and intelligence. With high-definition video capture, real-time incident alerts, and seamless integration into our dashboard ecosystem, it’s more than a camera — it’s a command center on wheels.
+    </p>
+    <p>
+      Every G2 Pro Hikvision unit is backed by our elite bureau and field teams. From agents to supervisors, managers to directors, our people are the reason your assets stay protected and your operations stay sharp.
+    </p>
+    <p style="font-weight: bold; font-size: 1.2em;">
+      GreenTrack doesn’t just monitor — we empower. With the G2 Pro, your fleet moves smarter, safer, and stronger.
+    </p>
+  </div>
+</section>
+    </div>
+  </section>
+   <section id="mobile-preview">
+    <h2>Mobile Platform Preview</h2>
+    <!-- Add content here -->
+  </section>
+
+  <!-- Scripts should be placed before closing body tag -->
+  <script src="js/leaves.js"></script>
+  <script src="js/reviews.js"></script>
+  
+  <script>
+  const currentPage = window.location.pathname.split("/").pop();
+  const navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute("href");
+    if (linkPage === currentPage || (linkPage === "index.html" && currentPage === "")) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenTrack Logistics/Contact</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Simple filter bar styling */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px;
+      background: #2f3e34;
+      border-bottom: 2px solid #4caf50;
+    }
+    .filter-bar label,
+    .filter-bar select {
+      color: #e0f2e9;
+    }
+    .filter-bar select {
+      background: #263a29;
+      border: 1px solid #4caf50;
+      color: #c8e6c9;
+      padding: 6px;
+      border-radius: 4px;
+    }
+    /* Section headings */
+    section {
+      padding: 20px;
+    }
+    section h2 {
+      color: #aed581;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #4caf50;
+    }
+    th {
+      background-color: #2e3b2f;
+      color: #c8e6c9;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Our Team</h1>
+  </header>
+
+  <nav>
+  <a href="index.html" class="active">Home</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- REMOVE this section -->
+<!-- <section id="map-section"> ... </section> -->
+
+<!-- KEEP everything else: company overview, services, G40 teaser, vehicle directory -->
+
+  <!-- Role Filter (excludes Founder) -->
+  <div class="filter-bar">
+    <label for="role-filter">Show:</label>
+    <select id="role-filter">
+      <option value="all">All Roles</option>
+      <option value="directors">Directors</option>
+      <option value="managers">Managers</option>
+      <option value="supervisors">Supervisors</option>
+      <option value="technicians">Technicians</option>
+    </select>
+  </div>
+
+  <!-- Founder always visible -->
+  <section id="founder">
+    <h2>Founder & CEO</h2>
+    <table>
+      <tbody>
+        <tr>
+          <td><strong>Marco Schoeman</strong></td>
+          <td>Founder &amp; CEO<br>The Green Guy in Charge</td>
+          <td><a href="mailto:marco@greentrack.co.za" style="color:#81c784;">marco@greentrack.co.za</a></td>
+          <td>+27 11 626 1852</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Directors -->
+  <section id="directors" data-role="directors">
+    <h2>Directors</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Amanda Pretorius</td><td>amanda.pretorius@greentrack.com</td><td>+27 11 000 1001</td></tr>
+        <tr><td>Thabo Naidoo</td><td>thabo.naidoo@greentrack.com</td><td>+27 11 000 1002</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Managers -->
+  <section id="managers" data-role="managers">
+    <h2>Managers</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lesedi Dlamini</td><td>lesedi.dlamini@greentrack.com</td><td>+27 11 000 2001</td></tr>
+        <tr><td>Riaan Van der Merwe</td><td>riaan.vdmerwe@greentrack.com</td><td>+27 11 000 2002</td></tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Supervisors -->
+  <section id="supervisors" data-role="supervisors">
+    <h2>Supervisors</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>David Botha</td><td>david.botha@greentrack.com</td><td>+27 11 000 3001</td></tr>
+        <tr><td>Lindiwe Zulu</td><td>lindiwe.zulu@greentrack.com</td><td>+27 11 000 3002</td></tr>
+     
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Technicians -->
+  <section>
+  <h2>Technicians</h2>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Specialty</th><th>Email</th><th>Phone</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Lisa Carter</td><td>Telematics</td><td>lisa.carter@greentrack.com</td><td>+27 11 200 5101</td></tr>
+      <tr><td>Andreas Becker</td><td>Diagnostics</td><td>andreas.becker@greentrack.com</td><td>+27 11 200 5102</td></tr>
+      <tr><td>Sibongile Nkosi</td><td>Hardware</td><td>sibongile.nkosi@greentrack.com</td><td>+27 11 200 5103</td></tr>
+      <tr><td>Chloe Martin</td><td>Network Systems</td><td>chloe.martin@greentrack.com</td><td>+27 11 200 5104</td></tr>
+      <tr><td>Ruan van Heerden</td><td>Firmware</td><td>ruan.vh@greentrack.com</td><td>+27 11 200 5105</td></tr>
+      <!-- Add 45+ more with varied names and specialties -->
+    </tbody>
+  </table>
+</section>
+
+  <footer>&copy; 2025 GreenTrack Logistics.</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filter = document.getElementById('role-filter');
+      const sections = document.querySelectorAll('section[data-role]');
+
+      filter.addEventListener('change', () => {
+        const val = filter.value;  // "all", "directors", etc.
+
+        sections.forEach(sec => {
+          // show if "all" or matches selected role; founder always visible
+          sec.style.display = (val === 'all' || sec.dataset.role === val)
+            ? ''
+            : 'none';
+        });
+      });
+    });
+  </script>
+  
+  <script>
+  const currentPage = window.location.pathname.split("/").pop();
+  const navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute("href");
+    if (linkPage === currentPage || (linkPage === "index.html" && currentPage === "")) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+</script>
+
+
+</body>
+</html>

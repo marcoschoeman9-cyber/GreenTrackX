@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenTrack Logistics – Services</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Our Service Centres</h1>
+  </header>
+
+  <nav>
+  <a href="index.html" class="active">Home</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- REMOVE this section -->
+<!-- <section id="map-section"> ... </section> -->
+
+<!-- KEEP everything else: company overview, services, G40 teaser, vehicle directory -->
+
+  <section>
+    <p>We operate five @GreenTrack Service Centres within a 50 km radius of Johannesburg. Below you’ll find each location’s details and an embedded map.</p>
+    <ul class="service-list">
+      <li>
+        <strong>Sandton Centre</strong><br>
+        12 Rivonia Road, Sandton<br>
+        +27 11 472 1234<br>
+        <a href="https://maps.google.com/?q=12+Rivonia+Road+Sandton" target="_blank">View on Google Maps</a>
+        <iframe
+          src="https://www.google.com/maps?q=12+Rivonia+Road+Sandton&output=embed"
+          class="map" loading="lazy">
+        </iframe>
+      </li>
+      <li>
+        <strong>Roodepoort Centre</strong><br>
+        89 Voortrekker Road, Roodepoort<br>
+        +27 11 672 5678<br>
+        <a href="https://maps.google.com/?q=89+Voortrekker+Road+Roodepoort" target="_blank">View on Google Maps</a>
+        <iframe
+          src="https://www.google.com/maps?q=89+Voortrekker+Road+Roodepoort&output=embed"
+          class="map" loading="lazy">
+        </iframe>
+      </li>
+      <li>
+        <strong>Midrand Centre</strong><br>
+        45 New Road, Midrand<br>
+        +27 11 345 9876<br>
+        <a href="https://maps.google.com/?q=45+New+Road+Midrand" target="_blank">View on Google Maps</a>
+        <iframe
+          src="https://www.google.com/maps?q=45+New+Road+Midrand&output=embed"
+          class="map" loading="lazy">
+        </iframe>
+      </li>
+      <li>
+        <strong>Alberton Centre</strong><br>
+        27 Industrial Drive, Alberton<br>
+        +27 11 234 7654<br>
+        <a href="https://maps.google.com/?q=27+Industrial+Drive+Alberton" target="_blank">View on Google Maps</a>
+        <iframe
+          src="https://www.google.com/maps?q=27+Industrial+Drive+Alberton&output=embed"
+          class="map" loading="lazy">
+        </iframe>
+      </li>
+      <li>
+        <strong>Soweto Centre</strong><br>
+        101 Klipspruit Valley, Soweto<br>
+        +27 11 987 4321<br>
+        <a href="https://maps.google.com/?q=101+Klipspruit+Valley+Soweto" target="_blank">View on Google Maps</a>
+        <iframe
+          src="https://www.google.com/maps?q=101+Klipspruit+Valley+Soweto&output=embed"
+          class="map" loading="lazy">
+        </iframe>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    &copy; 2025 GreenTrack Logistics. All rights reserved.
+  </footer>
+<script>
+  const currentPage = window.location.pathname.split("/").pop();
+  const navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute("href");
+    if (linkPage === currentPage || (linkPage === "index.html" && currentPage === "")) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+</script>
+
+</body>
+</html>
